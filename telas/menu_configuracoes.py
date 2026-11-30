@@ -23,6 +23,7 @@ class TelaConfiguracoes(arcade.View):
             'SKIN ATUAL',
             'VELOCIDADE',
             'VOLUME',
+            'OFFSET',
             'CONTROLE'
         ]
 
@@ -75,7 +76,7 @@ class TelaConfiguracoes(arcade.View):
         # ------------------------------------------
         arcade.draw_text(
             'CONFIGURAÇÕES',
-            centro_x, altura_real * 0.82,
+            centro_x, altura_real * 0.85,
             arcade.color.CYAN, 65,
             anchor_x='center', bold=True
         )
@@ -88,7 +89,7 @@ class TelaConfiguracoes(arcade.View):
 
             cor_texto = (arcade.color.WHITE if selecionado else arcade.color.GRAY)
             cor_valor = (arcade.color.YELLOW if selecionado else arcade.color.GRAY)
-            y_pos = (altura_real * 0.58) - (i * 85)
+            y_pos = (altura_real * 0.65) - (i * 75)
 
             arcade.draw_text(opcao, centro_x - 180, y_pos, cor_texto, 32, anchor_x='right', bold=True)
 
@@ -103,6 +104,10 @@ class TelaConfiguracoes(arcade.View):
             elif opcao == 'VOLUME':
                 valor_texto = f"<  {int(configuracoes.volume * 100)}%  >"
 
+            elif opcao == 'OFFSET':
+                offset_val = getattr(configuracoes, 'offset_audio', 0.0)
+                valor_texto = f"<  {offset_val:+.2f}s  >"
+
             elif opcao == 'CONTROLE':
                 valor_texto = "<  TECLADO  >" if configuracoes.USAR_TECLADO else "<  ARDUINO  >"
 
@@ -115,7 +120,7 @@ class TelaConfiguracoes(arcade.View):
         if self.mensagem_erro:
             arcade.draw_text(
                 self.mensagem_erro,
-                centro_x, altura_real * 0.22,
+                centro_x, altura_real * 0.20,
                 arcade.color.RED, 22,
                 anchor_x='center', bold=True
             )
@@ -124,12 +129,11 @@ class TelaConfiguracoes(arcade.View):
         # INSTRUÇÕES DE NAVEGAÇÃO
         # ------------------------------------------
         arcade.draw_text(
-            'USE AS SETAS PARA NAVEGAR E ALTERAR  |  ESC PARA VOLTAR',
-            centro_x, altura_real * 0.15,
-            arcade.color.GRAY, 24,
+            'USE AS SETAS PARA NAVEGAR E ALTERAR  |  ESC PARA SALVAR E VOLTAR',
+            centro_x, altura_real * 0.12,
+            arcade.color.GRAY, 22,
             anchor_x='center', bold=True
         )
-
     # ==========================================
     # TECLADO
     # ==========================================
@@ -170,7 +174,17 @@ class TelaConfiguracoes(arcade.View):
                     0.0,
                     min(
                         1.0,
-                        configuracoes.volume + (direcao * 0.05)
+                        round(configuracoes.volume + (direcao * 0.05), 2)
+                    )
+                )
+
+            elif opcao_atual == 'OFFSET':
+                atual = getattr(configuracoes, 'offset_audio', 0.0)
+                configuracoes.offset_audio = max(
+                    -10.0,
+                    min(
+                        10.0,
+                        round(atual + (direcao * 0.1), 2)
                     )
                 )
 
@@ -191,7 +205,13 @@ class TelaConfiguracoes(arcade.View):
                 else:
                     configuracoes.USAR_TECLADO = True
 
-        # Retorna para a visualização do menu principal do jogo.
+            # Salva imediatamente no config_salva.json a cada alteração
+            if hasattr(configuracoes, 'salvar_config_usuario'):
+                configuracoes.salvar_config_usuario()
+
+        # Salva no JSON e retorna para a visualização do menu principal do jogo.
         elif key == arcade.key.ESCAPE:
+            if hasattr(configuracoes, 'salvar_config_usuario'):
+                configuracoes.salvar_config_usuario()
             from telas.menu_principal import MenuPrincipal
             self.window.show_view(MenuPrincipal())

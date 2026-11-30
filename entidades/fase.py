@@ -84,6 +84,14 @@ class Fase:
                 "caminho": self.pasta_fase / "notas.ini"
             })
 
+        # Ordena as dificuldades na sequência lógica: Fácil -> Médio -> Difícil
+        pesos = {
+            'EASY': 0, 'FACIL': 0, 'FÁCIL': 0,
+            'NORMAL': 1, 'MEDIUM': 1, 'MEDIO': 1, 'MÉDIO': 1,
+            'HARD': 2, 'DIFICIL': 2, 'DIFÍCIL': 2
+        }
+        self.lista_dificuldades.sort(key=lambda d: (pesos.get(d["nome"], 99), d["nome"]))
+
     # ==========================================
     # PROPRIEDADES DINÂMICAS
     # ==========================================

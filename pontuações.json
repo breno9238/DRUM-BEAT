@@ -8,5 +8,15 @@
             "bom": 0,
             "falha": 0
         }
+    ],
+    "8-Fury Heart - FACIL": [
+        {
+            "nome": "K",
+            "pontuacao": 0,
+            "precisao": 100.0,
+            "perfeito": 0,
+            "bom": 0,
+            "falha": 0
+        }
     ]
 }

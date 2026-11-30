@@ -1,0 +1,7 @@
+{
+    "skin_atual": "padrao",
+    "velocidade_queda": 1500,
+    "volume": 0.5,
+    "offset_audio": -0.5,
+    "usar_teclado": true
+}

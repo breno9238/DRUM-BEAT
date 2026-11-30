@@ -1,39 +1,35 @@
-import serial
 import time
+import serial
 
-PORTA_SERIAL = 'COM4'  # Ajuste conforme seu sistema
-BAUD_RATE = 9600
+PORTA = "COM3"
+BAUD_RATE = 115200
+
+TAMBORES = {
+    "0": "🔴 VERMELHO (A0)",
+    "1": "🟡 AMARELO  (A1)",
+    "2": "🟢 VERDE    (A2)",
+    "3": "🔵 AZUL     (A3)",
+}
 
 try:
-    arduino = serial.Serial(port=PORTA_SERIAL, baudrate=BAUD_RATE, timeout=1)
-    time.sleep(2)
-    print(f"Monitorando força dos Piezos na porta {PORTA_SERIAL}...\n")
+  arduino = serial.Serial(PORTA, BAUD_RATE, timeout=0.05)
+  time.sleep(2)
+  arduino.reset_input_buffer()
 
-    while True:
-        if arduino.in_waiting > 0:
-            dados_raw = arduino.readline()
-            linha = dados_raw.decode('utf-8', errors='ignore').strip()
+  print(f"Conectado na {PORTA}! Bata nos sensores (Ctrl+C para sair)...\n")
 
-            # Processa apenas se a linha contiver o caractere ':'
-            if ':' in linha:
-                tecla, forca_str = linha.split(':')
-                try:
-                    forca = int(forca_str)
-                    
-                    # Normaliza a força para uma porcentagem (0 a 100%)
-                    porcentagem = int((forca / 1023) * 100)
-                    
-                    # Exemplo de visualização gráfica simples no terminal
-                    barra = "█" * (porcentagem // 5)
-                    print(f"Tecla: [{tecla.upper()}] | Força (0-1023): {forca:<4} | Intensidade: {porcentagem:<3}% {barra}")
-                
-                except ValueError:
-                    pass
+  while True:
+    if arduino.in_waiting > 0:
+      sinal = arduino.readline().decode("utf-8", errors="ignore").strip()
+      if sinal in TAMBORES:
+        print(f"Batida -> {TAMBORES[sinal]}")
+      elif sinal:
+        print(f"Outro sinal recebido: {sinal}")
 
-except serial.SerialException:
-    print(f"Erro ao abrir a porta {PORTA_SERIAL}.")
+except serial.SerialException as e:
+  print(f"Erro na {PORTA}: {e}")
 except KeyboardInterrupt:
-    print("\nEncerrado.")
+  print("\nTeste encerrado.")
 finally:
-    if 'arduino' in locals() and arduino.is_open:
-        arduino.close()
+  if "arduino" in locals() and arduino.is_open:
+    arduino.close()
