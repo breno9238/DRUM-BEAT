@@ -49,7 +49,7 @@ ARQUIVO_CONFIG_USUARIO = Path("config_salva.json")
 velocidade_queda = 1100
 
 
-margem_de_acerto = 400
+margem_de_acerto = 1500
 
 Y_RECEPTOR = 100
 
@@ -64,9 +64,7 @@ COLUNAS_X = [795, 905, 1015, 1125]
 # INPUTS
 # ==========================================
 
-MODO_INVISIVEL = False  # Controla se as notas ficarão invisíveis na gameplay.
-
-USAR_TECLADO = False
+usar_teclado = False
 
 TECLAS_COLUNAS = {
     arcade.key.D: 0,
@@ -82,7 +80,7 @@ TECLAS_COLUNAS = {
 
 # Lê o arquivo config_salva.json ao iniciar o jogo e restaura todas as preferências salvas.
 def carregar_config_usuario():
-    global skin_atual, velocidade_queda, volume, offset_audio, USAR_TECLADO
+    global skin_atual, velocidade_queda, volume, offset_audio, usar_teclado
     if ARQUIVO_CONFIG_USUARIO.is_file():
         try:
             dados = json.loads(ARQUIVO_CONFIG_USUARIO.read_text(encoding="utf-8"))
@@ -95,7 +93,7 @@ def carregar_config_usuario():
             if "offset_audio" in dados:
                 offset_audio = float(dados["offset_audio"])
             if "usar_teclado" in dados:
-                USAR_TECLADO = bool(dados["usar_teclado"])
+                usar_teclado = bool(dados["usar_teclado"])
         except Exception as e:
             print(f"Aviso ao carregar config_salva.json: {e}")
 
@@ -107,7 +105,7 @@ def salvar_config_usuario():
         "velocidade_queda": int(velocidade_queda),
         "volume": round(float(volume), 2),
         "offset_audio": round(float(offset_audio), 2),
-        "usar_teclado": bool(USAR_TECLADO)
+        "usar_teclado": bool(usar_teclado)
     }
     ARQUIVO_CONFIG_USUARIO.write_text(
         json.dumps(dados, indent=4, ensure_ascii=False),

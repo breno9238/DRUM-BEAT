@@ -70,12 +70,13 @@ class TelaGameplay(arcade.View):
         self.arduino = None
         self.tempo_fim_partida = 0.0
         
-        if not configuracoes.USAR_TECLADO:
+        if not configuracoes.usar_teclado:
             try:
-                self.arduino = serial.Serial('COM3', 115200, timeout=0)
+                self.arduino = serial.Serial('COM3', 115200, timeout=0, dsrdtr=False)
+                self.arduino.reset_input_buffer()
                 print("CONEXÃO: Arduino Uno conectado com sucesso.")
             except Exception as e:
-                configuracoes.USAR_TECLADO = True
+                configuracoes.usar_teclado = True
                 print(f"AVISO: Arduino não encontrado. Chaveando para modo TECLADO automaticamente: {e}")
         
         # ------------------------------------------
@@ -130,6 +131,12 @@ class TelaGameplay(arcade.View):
             receptor.width = 130
             receptor.height = 130
             self.receptores.append(receptor)
+
+    def on_show_view(self):
+        # Garante que a janela receba imediatamente os inputs ao trocar de tela
+        if self.window:
+            self.window.activate()
+
     # ==========================================
     # ATUALIZAÇÃO LÓGICA
     # ==========================================
@@ -145,30 +152,28 @@ class TelaGameplay(arcade.View):
         if not self.musica_iniciada and self.tempo_geral >= atraso_play_musica:
             self.música.play()
             self.musica_iniciada = True
-            if self.arduino:
-                self.arduino.reset_input_buffer()
 
         # Atualiza o relógio das notas descontando o atraso se o offset for negativo
         self.tempo = self.tempo_geral - atraso_inicio_notas
         
         # Leitura do controle físico Arduino
-        if not configuracoes.USAR_TECLADO and self.arduino and self.arduino.in_waiting > 0:
+        if not configuracoes.usar_teclado and self.arduino and self.arduino.in_waiting > 0:
             try:
                 while self.arduino.in_waiting > 0:
                     sinal = self.arduino.readline().decode('utf-8', errors='ignore').strip().lower()
                     
-                    mapa_teclas = {
-                        "d": arcade.key.D, "0": arcade.key.D,
-                        "f": arcade.key.F, "1": arcade.key.F,
-                        "j": arcade.key.J, "2": arcade.key.J,
-                        "k": arcade.key.K, "3": arcade.key.K
+                    mapa_colunas = {
+                        "d": 0, "0": 0,
+                        "f": 1, "1": 1,
+                        "j": 2, "2": 2,
+                        "k": 3, "3": 3
                     }
                     
-                    if sinal in mapa_teclas:
+                    if sinal in mapa_colunas:
+                        coluna = mapa_colunas[sinal]
                         print(f"Tecla detectada: {sinal.upper()}")
-                        tecla_pressionada = mapa_teclas[sinal]
-                        self.on_key_press(tecla_pressionada, None)
-                        arcade.schedule(lambda dt, k=tecla_pressionada: self.on_key_release(k, None), 0.08)
+                        self.processar_batida(coluna)
+                        arcade.schedule_once(lambda dt, c=coluna: self.soltar_receptor(c), 0.08)
             except Exception as e:
                 print(f"Erro ao ler serial: {e}")
         
@@ -179,7 +184,7 @@ class TelaGameplay(arcade.View):
         self.resultado_display.text = self.resultado
 
         # ------------------------------------------
-        # GERAÇÃO DE NOVAS NOTAS (SPAWN)
+        # GERAÇÃO DE NOVAS NOTAS (SPAWN) - IGUAL AO ORIGINAL
         # ------------------------------------------
         while self.indice < len(self.notas_restantes):
             tempo_nota, coluna = self.notas_restantes[self.indice]
@@ -202,7 +207,6 @@ class TelaGameplay(arcade.View):
             
             self.lista_notas.append(nova_nota)
             self.indice += 1
-
         # ------------------------------------------
         # MOVIMENTAÇÃO E DECAIMENTO DAS NOTAS
         # ------------------------------------------
@@ -247,6 +251,7 @@ class TelaGameplay(arcade.View):
                         self.cont_falha
                     )
                 )
+
     # ==========================================
     # RENDERIZAÇÃO GRÁFICA
     # ==========================================
@@ -283,20 +288,45 @@ class TelaGameplay(arcade.View):
             self.window.show_view(MenuFases(MenuPrincipal()))
             return True
         
-        if not configuracoes.USAR_TECLADO:
+        if not configuracoes.usar_teclado:
             return True
         
         if key not in configuracoes.TECLAS_COLUNAS:
             return True
         
         coluna = configuracoes.TECLAS_COLUNAS[key]
+        self.processar_batida(coluna)
+        return True
+
+    # ==========================================
+    # TRATAMENTO DE INPUTS (SOLTAR)
+    # ==========================================
+    def on_key_release(self, key, modifiers):
+        if not configuracoes.usar_teclado:
+            return True
+
+        if key in configuracoes.TECLAS_COLUNAS:
+            coluna = configuracoes.TECLAS_COLUNAS[key]
+            self.soltar_receptor(coluna)
+        
+        return True
+
+    # ==========================================
+    # MÉTODOS UNIFICADOS DE BATIDA E RECEPTOR
+    # ==========================================
+    def soltar_receptor(self, coluna):
+        self.receptores[coluna].texture = self.skin.texturas_receptor[coluna]
+        self.receptores[coluna].width = 130
+        self.receptores[coluna].height = 130
+
+    def processar_batida(self, coluna):
         self.receptores[coluna].texture = self.skin.texturas_receptor_clicado[coluna]
         self.receptores[coluna].width = 130
         self.receptores[coluna].height = 130
         
         notas_coluna = [n for n in self.lista_notas if n.coluna == coluna]
         if not notas_coluna:
-            return True
+            return
         
         nota = min(notas_coluna, key=lambda n: abs(n.center_y - configuracoes.Y_RECEPTOR))
         distancia = abs(nota.center_y - configuracoes.Y_RECEPTOR)
@@ -321,19 +351,3 @@ class TelaGameplay(arcade.View):
                 self.resultado = 'BOM'
                 self.resultado_display.color = arcade.color.LIGHT_BLUE
                 self.cont_bom += 1
-        
-        return True
-
-    # ==========================================
-    # TRATAMENTO DE INPUTS (SOLTAR)
-    # ==========================================
-    def on_key_release(self, key, modifiers):
-        if key not in configuracoes.TECLAS_COLUNAS:
-            return True
-        
-        coluna = configuracoes.TECLAS_COLUNAS[key]
-        self.receptores[coluna].texture = self.skin.texturas_receptor[coluna]
-        self.receptores[coluna].width = 130
-        self.receptores[coluna].height = 130
-        
-        return True

@@ -109,7 +109,7 @@ class TelaConfiguracoes(arcade.View):
                 valor_texto = f"<  {offset_val:+.2f}s  >"
 
             elif opcao == 'CONTROLE':
-                valor_texto = "<  TECLADO  >" if configuracoes.USAR_TECLADO else "<  ARDUINO  >"
+                valor_texto = "<  TECLADO  >" if configuracoes.usar_teclado else "<  ARDUINO  >"
 
             arcade.draw_text(valor_texto, centro_x + 80, y_pos, cor_valor, 32, anchor_x='left', bold=True)
 
@@ -190,20 +190,20 @@ class TelaConfiguracoes(arcade.View):
 
             elif opcao_atual == 'CONTROLE':
                 # Se o estado for Teclado, o usuário tenta ativar o Arduino.
-                if configuracoes.USAR_TECLADO:
+                if configuracoes.usar_teclado:
                     try:
                         # Realiza um teste físico tentando abrir a porta serial COM3.
                         teste_serial = serial.Serial('COM3', 115200, timeout=0)
                         teste_serial.close()
                         
                         # Permite a mudança caso o hardware esteja conectado.
-                        configuracoes.USAR_TECLADO = False
+                        configuracoes.usar_teclado = False
                     except Exception:
                         # Mantém em modo teclado e injeta a string vermelha de aviso na tela.
-                        configuracoes.USAR_TECLADO = True
+                        configuracoes.usar_teclado = True
                         self.mensagem_erro = "ERRO: O ARDUINO NÃO FOI CONECTADO!"
                 else:
-                    configuracoes.USAR_TECLADO = True
+                    configuracoes.usar_teclado = True
 
             # Salva imediatamente no config_salva.json a cada alteração
             if hasattr(configuracoes, 'salvar_config_usuario'):

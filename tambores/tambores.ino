@@ -4,7 +4,7 @@ const int PIEZO_VERDE    = A2;
 const int PIEZO_AZUL     = A3; 
 
 // Subido de 20 para para eliminar os disparos fantasmas por ruído
-const int LIMITE_BATIDA = 50; 
+const int LIMITE_BATIDA = 60; 
 
 const unsigned long TEMPO_TRAVA = 100; // Debounce ligeiramente maior para o sinal estabilizar
 

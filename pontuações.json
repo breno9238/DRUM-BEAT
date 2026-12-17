@@ -1,22 +1,228 @@
 {
-    "4-Dune - EASY": [
+    "4-Nokia Tune 2007 - EXPERT": [
         {
-            "nome": "DFDKKDKDFKJ",
-            "pontuacao": 1800,
-            "precisao": 100.0,
-            "perfeito": 6,
+            "nome": "HHHHH",
+            "pontuacao": 1500,
+            "precisao": 2.49,
+            "perfeito": 5,
             "bom": 0,
-            "falha": 0
+            "falha": 196
         }
     ],
-    "8-Fury Heart - FACIL": [
+    "3-Pokemon Center - DIFICIL": [
         {
-            "nome": "K",
-            "pontuacao": 0,
-            "precisao": 100.0,
-            "perfeito": 0,
-            "bom": 0,
-            "falha": 0
+            "nome": "BRENO",
+            "pontuacao": 38400,
+            "precisao": 95.65,
+            "perfeito": 126,
+            "bom": 6,
+            "falha": 6
+        }
+    ],
+    "1-~DISK 1~ - FACIL": [
+        {
+            "nome": "MATHEUS",
+            "pontuacao": 11700,
+            "precisao": 87.04,
+            "perfeito": 35,
+            "bom": 12,
+            "falha": 7
+        },
+        {
+            "nome": "EDUARDO",
+            "pontuacao": 11200,
+            "precisao": 88.89,
+            "perfeito": 32,
+            "bom": 16,
+            "falha": 6
+        },
+        {
+            "nome": "MARIANA",
+            "pontuacao": 11000,
+            "precisao": 81.48,
+            "perfeito": 33,
+            "bom": 11,
+            "falha": 10
+        },
+        {
+            "nome": "THONYX",
+            "pontuacao": 10700,
+            "precisao": 87.04,
+            "perfeito": 30,
+            "bom": 17,
+            "falha": 7
+        },
+        {
+            "nome": "VICTOR",
+            "pontuacao": 10300,
+            "precisao": 87.04,
+            "perfeito": 28,
+            "bom": 19,
+            "falha": 7
+        },
+        {
+            "nome": "FAGNER ZAN",
+            "pontuacao": 9800,
+            "precisao": 81.48,
+            "perfeito": 27,
+            "bom": 17,
+            "falha": 10
+        },
+        {
+            "nome": "RECHH",
+            "pontuacao": 9800,
+            "precisao": 81.48,
+            "perfeito": 27,
+            "bom": 17,
+            "falha": 10
+        },
+        {
+            "nome": "SARA",
+            "pontuacao": 9100,
+            "precisao": 72.22,
+            "perfeito": 26,
+            "bom": 13,
+            "falha": 15
+        },
+        {
+            "nome": "LUIZGUSTAVO",
+            "pontuacao": 8700,
+            "precisao": 68.52,
+            "perfeito": 25,
+            "bom": 12,
+            "falha": 17
+        },
+        {
+            "nome": "JOSILEIDE",
+            "pontuacao": 7600,
+            "precisao": 59.26,
+            "perfeito": 22,
+            "bom": 10,
+            "falha": 22
+        }
+    ],
+    "2-PoTATo - FACIL": [
+        {
+            "nome": "TUTUZINHODOGRAU",
+            "pontuacao": 14200,
+            "precisao": 85.71,
+            "perfeito": 47,
+            "bom": 1,
+            "falha": 8
+        },
+        {
+            "nome": "LBUENO",
+            "pontuacao": 12500,
+            "precisao": 94.64,
+            "perfeito": 36,
+            "bom": 17,
+            "falha": 3
+        },
+        {
+            "nome": "USER",
+            "pontuacao": 12500,
+            "precisao": 87.5,
+            "perfeito": 38,
+            "bom": 11,
+            "falha": 7
+        },
+        {
+            "nome": "MONK.D LUFFY",
+            "pontuacao": 12200,
+            "precisao": 89.29,
+            "perfeito": 36,
+            "bom": 14,
+            "falha": 6
+        },
+        {
+            "nome": "REBECA",
+            "pontuacao": 9800,
+            "precisao": 82.14,
+            "perfeito": 26,
+            "bom": 20,
+            "falha": 10
+        },
+        {
+            "nome": "LELEK1",
+            "pontuacao": 9100,
+            "precisao": 83.93,
+            "perfeito": 22,
+            "bom": 25,
+            "falha": 9
+        },
+        {
+            "nome": "LELEK",
+            "pontuacao": 8900,
+            "precisao": 76.79,
+            "perfeito": 23,
+            "bom": 20,
+            "falha": 13
+        }
+    ],
+    "15-Your New Home (TV Size) - MEDIO": [
+        {
+            "nome": "LBUENO",
+            "pontuacao": 36900,
+            "precisao": 97.66,
+            "perfeito": 101,
+            "bom": 66,
+            "falha": 4
+        }
+    ],
+    "11-sans - EXPERT": [
+        {
+            "nome": "LBUENO",
+            "pontuacao": 63100,
+            "precisao": 90.28,
+            "perfeito": 204,
+            "bom": 19,
+            "falha": 24
+        }
+    ],
+    "2-PoTATo - DIFICIL": [
+        {
+            "nome": "REBECA",
+            "pontuacao": 20900,
+            "precisao": 92.55,
+            "perfeito": 61,
+            "bom": 26,
+            "falha": 7
+        }
+    ],
+    "13-Metal Crusher - MEDIO": [
+        {
+            "nome": "LBUENO",
+            "pontuacao": 60600,
+            "precisao": 97.65,
+            "perfeito": 199,
+            "bom": 9,
+            "falha": 5
+        },
+        {
+            "nome": "REBECA",
+            "pontuacao": 54500,
+            "precisao": 90.61,
+            "perfeito": 176,
+            "bom": 17,
+            "falha": 20
+        }
+    ],
+    "5-Aqua Cat - DIFICIL": [
+        {
+            "nome": "BRENO",
+            "pontuacao": 42700,
+            "precisao": 85.14,
+            "perfeito": 139,
+            "bom": 10,
+            "falha": 26
+        },
+        {
+            "nome": "LBUENO",
+            "pontuacao": 37500,
+            "precisao": 89.71,
+            "perfeito": 109,
+            "bom": 48,
+            "falha": 18
         }
     ]
 }
